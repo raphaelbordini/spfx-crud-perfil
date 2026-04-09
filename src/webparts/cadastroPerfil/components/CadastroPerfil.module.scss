@@ -1,0 +1,226 @@
+@import '~office-ui-fabric-react/dist/sass/References.scss';
+
+/*
+  Estilos do modal e dialog ficam fora do .cadastroPerfil porque o Fabric
+  renderiza esses componentes em portais, fora da árvore DOM da webpart.
+*/
+
+.modalContainer {
+  width: 700px !important;
+  max-width: 95vw !important;
+  border-radius: 2px;
+}
+
+.modalHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 28px 16px 28px;
+  border-bottom: 2px solid $ms-color-themePrimary;
+
+  h3 {
+    @include ms-font-xl;
+    color: $ms-color-neutralPrimary;
+    margin: 0;
+    font-weight: $ms-font-weight-semibold;
+  }
+}
+
+.modalBody {
+  padding: 24px 28px;
+  max-height: 65vh;
+  overflow-y: auto;
+}
+
+.modalFooter {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 16px 28px;
+  border-top: 1px solid $ms-color-neutralLight;
+  background: $ms-color-neutralLighterAlt;
+}
+
+.formField {
+  margin-bottom: 20px;
+}
+
+.fieldLabel {
+  @include ms-font-s;
+  font-weight: $ms-font-weight-semibold;
+  color: $ms-color-neutralPrimary;
+  display: block;
+  margin-bottom: 6px;
+}
+
+// Notificação flutuante (toast)
+
+@keyframes toastSlideIn {
+  from { opacity: 0; transform: translateX(40px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+.toastBase {
+  position: fixed;
+  top: 24px;
+  right: 24px;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-width: 300px;
+  max-width: 440px;
+  padding: 14px 8px 14px 18px;
+  border-radius: 2px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.25);
+  @include ms-font-m;
+  animation: toastSlideIn 0.25s ease;
+  color: $ms-color-white;
+}
+
+.toastSuccess {
+  composes: toastBase;
+  background: #107c10;
+  border-left: 4px solid #0b5c0b;
+}
+
+.toastError {
+  composes: toastBase;
+  background: #a4262c;
+  border-left: 4px solid #7a1d21;
+}
+
+.toastInfo {
+  composes: toastBase;
+  background: $ms-color-themePrimary;
+  border-left: 4px solid $ms-color-themeDark;
+}
+
+.btnDelete {
+  color: #a4262c !important;
+  border-color: #a4262c !important;
+
+  &:hover {
+    background: #a4262c !important;
+    color: $ms-color-white !important;
+  }
+}
+
+.btnDeletePrimary {
+  background: #a4262c !important;
+  border-color: #a4262c !important;
+  color: $ms-color-white !important;
+
+  &:hover {
+    background: #7a1d21 !important;
+    border-color: #7a1d21 !important;
+  }
+}
+
+.cadastroPerfil {
+  padding: 20px;
+  font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", sans-serif;
+  font-size: $ms-font-size-m;
+  color: $ms-color-neutralPrimary;
+
+  h2 {
+    @include ms-font-xxl;
+    color: $ms-color-neutralPrimary;
+    margin: 0 0 20px 0;
+    padding-bottom: 12px;
+    border-bottom: 2px solid $ms-color-themePrimary;
+  }
+
+  .toolbar {
+    display: flex;
+    align-items: flex-end;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+    padding: 14px 16px;
+    background: $ms-color-neutralLighterAlt;
+    border: 1px solid $ms-color-neutralLight;
+    border-radius: 2px;
+  }
+
+  .filterGroup {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    flex: 1;
+    align-items: flex-end;
+  }
+
+  .filterField {
+    min-width: 180px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    background: $ms-color-white;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+
+    thead tr {
+      background: $ms-color-neutralLighterAlt;
+      border-bottom: 2px solid $ms-color-neutralLight;
+    }
+
+    th {
+      padding: 10px 14px;
+      text-align: left;
+      @include ms-font-s;
+      font-weight: $ms-font-weight-semibold;
+      color: $ms-color-neutralSecondary;
+      white-space: nowrap;
+
+      &.sortable {
+        cursor: pointer;
+        user-select: none;
+
+        &:hover {
+          background: $ms-color-neutralLight;
+          color: $ms-color-neutralPrimary;
+        }
+      }
+    }
+
+    td {
+      padding: 10px 14px;
+      border-bottom: 1px solid $ms-color-neutralLighter;
+      @include ms-font-s;
+      color: $ms-color-neutralPrimary;
+      vertical-align: middle;
+    }
+
+    tbody tr {
+      &:hover { background: $ms-color-neutralLighterAlt; }
+      &:last-child td { border-bottom: none; }
+    }
+
+    .emptyRow td {
+      text-align: center;
+      padding: 40px;
+      color: $ms-color-neutralTertiary;
+      @include ms-font-m;
+    }
+
+    .actionCell {
+      white-space: nowrap;
+      width: 1px;
+    }
+  }
+
+  .pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 16px;
+    padding: 8px;
+    @include ms-font-s;
+    color: $ms-color-neutralSecondary;
+  }
+
+}
