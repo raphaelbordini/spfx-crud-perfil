@@ -174,8 +174,9 @@ export default class CadastroPerfil extends React.Component<ICadastroPerfilProps
 
     this.setState({ itemParaExcluir: null });
 
-    this.props.context.spHttpClient.post(`${this.urlLista}/items(${itemParaExcluir.ID})`, SPHttpClient.configurations.v1, {
-      headers: { 'odata-version': '', 'X-HTTP-Method': 'DELETE', 'IF-MATCH': '*' }
+    this.props.context.spHttpClient.fetch(`${this.urlLista}/items(${itemParaExcluir.ID})`, SPHttpClient.configurations.v1, {
+      method: 'DELETE',
+      headers: { 'IF-MATCH': '*' }
     })
     .then((resp: SPHttpClientResponse) => {
       if (resp.ok) {
