@@ -40,3 +40,7 @@ A lista deve se chamar **Perfil** e ter as seguintes colunas:
 | `N_x00ed_vel` (exibição: Nível) | Escolha |
 | `Validade` | Data e Hora |
 | `Descri_x00e7__x00e3_o` (exibição: Descrição) | Várias linhas de texto |
+
+## Autor
+
+Raphael Bordini Corrêa
